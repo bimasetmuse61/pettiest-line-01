@@ -5,7 +5,7 @@ One line, at most 140 characters, about the pettiest thing a piece of
 software has ever done to a person: the phone that autocorrects the
 password as you type it, then locks you out for getting it wrong.
 
-Line (97 characters):
+Line (93 characters):
     My phone autocorrected my password while I typed it, then locked
     me out for getting it wrong.
 
