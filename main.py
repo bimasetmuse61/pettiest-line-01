@@ -1,21 +1,22 @@
-#!/usr/bin/env python3
-"""pettiest-line-01: the pettiest line a program ever delivered.
+"""The pettiest line a program ever delivered.
 
 One line, at most 140 characters, about the pettiest thing a piece of
-software has ever done to a person: the phone that autocorrects the
-password as you type it, then locks you out for getting it wrong.
+software has ever done to a person. This one is about a phone that
+autocorrects the password as its owner types it, then locks the owner
+out for getting it wrong.
 
-Line (93 characters):
+The line:
+
     My phone autocorrected my password while I typed it, then locked
     me out for getting it wrong.
 
-The program writes exactly that line to the output file, nothing
-else: no network, no clock, no randomness, so two runs write
-byte-identical files.
+It is written to entry.txt in the output folder, exactly as it stands
+here. It needs no network, no clock and no randomness: a rerun writes
+the same bytes.
 """
 
-import os
-import pathlib
+from os import environ
+from pathlib import Path
 
 LINE = (
     "My phone autocorrected my password while I typed it, "
@@ -23,17 +24,17 @@ LINE = (
 )
 
 
-def run():
+def write_line():
     if len(LINE) > 140:
-        raise SystemExit(f"line has {len(LINE)} chars, must be at most 140")
+        raise SystemExit("the line must stay within 140 characters")
     if not LINE.strip():
-        raise SystemExit("line must not be blank")
-    folder = pathlib.Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    folder.mkdir(parents=True, exist_ok=True)
-    target = folder / "entry.txt"
-    target.write_text(LINE + "\n", encoding="utf-8")
-    print(f"wrote entry.txt ({len(LINE)} characters)")
+        raise SystemExit("the line must not be blank")
+    if "\n" in LINE:
+        raise SystemExit("the entry must be a single line")
+    out_dir = Path(environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    print("entry.txt written:", len(LINE), "characters")
 
 
-if __name__ == "__main__":
-    run()
+write_line()
